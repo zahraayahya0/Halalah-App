@@ -3,20 +3,30 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: هللة – منصة الوعي المالي
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: modules
+    description: Learning modules
+  - name: lessons
+    description: Lessons within modules
+  - name: quizzes
+    description: Quiz operations
+  - name: tips
+    description: Financial tips
+  - name: stats
+    description: Platform statistics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +34,183 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /modules:
+    get:
+      operationId: listModules
+      tags: [modules]
+      summary: List all learning modules
+      responses:
+        "200":
+          description: List of modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Module"
+    post:
+      operationId: createModule
+      tags: [modules]
+      summary: Create a module
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ModuleInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Module"
+
+  /modules/{id}:
+    get:
+      operationId: getModule
+      tags: [modules]
+      summary: Get a module by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Module
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Module"
+        "404":
+          description: Not found
+
+  /modules/{id}/lessons:
+    get:
+      operationId: listModuleLessons
+      tags: [lessons]
+      summary: List all lessons in a module
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lesson"
+
+  /lessons/{id}:
+    get:
+      operationId: getLesson
+      tags: [lessons]
+      summary: Get a lesson by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lesson
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lesson"
+        "404":
+          description: Not found
+
+  /lessons/{id}/quiz:
+    get:
+      operationId: getLessonQuiz
+      tags: [quizzes]
+      summary: Get the quiz for a lesson
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Quiz with questions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quiz"
+        "404":
+          description: No quiz for this lesson
+
+  /quiz-attempts:
+    post:
+      operationId: submitQuizAttempt
+      tags: [quizzes]
+      summary: Submit a quiz attempt and get scored
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuizAttemptInput"
+      responses:
+        "200":
+          description: Scored quiz attempt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizAttemptResult"
+
+  /tips:
+    get:
+      operationId: listTips
+      tags: [tips]
+      summary: List financial tips
+      responses:
+        "200":
+          description: List of tips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tip"
+
+  /tips/daily:
+    get:
+      operationId: getDailyTip
+      tags: [tips]
+      summary: Get today's featured financial tip
+      responses:
+        "200":
+          description: Today's tip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tip"
+
+  /stats:
+    get:
+      operationId: getPlatformStats
+      tags: [stats]
+      summary: Get platform statistics
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +221,148 @@ components:
       required:
         - status
 
+    Module:
+      type: object
+      required: [id, title, description, icon, color, order, lessonCount]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        color:
+          type: string
+        order:
+          type: integer
+        lessonCount:
+          type: integer
+        coverImage:
+          type: ["string", "null"]
+
+    ModuleInput:
+      type: object
+      required: [title, description, icon, color, order]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        color:
+          type: string
+        order:
+          type: integer
+        coverImage:
+          type: ["string", "null"]
+
+    Lesson:
+      type: object
+      required: [id, moduleId, title, content, order, duration, hasQuiz]
+      properties:
+        id:
+          type: integer
+        moduleId:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        order:
+          type: integer
+        duration:
+          type: integer
+          description: Estimated reading time in minutes
+        hasQuiz:
+          type: boolean
+        keyPoints:
+          type: array
+          items:
+            type: string
+
+    Quiz:
+      type: object
+      required: [id, lessonId, questions]
+      properties:
+        id:
+          type: integer
+        lessonId:
+          type: integer
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuizQuestion"
+
+    QuizQuestion:
+      type: object
+      required: [id, question, options, correctIndex]
+      properties:
+        id:
+          type: integer
+        question:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        correctIndex:
+          type: integer
+        explanation:
+          type: ["string", "null"]
+
+    QuizAttemptInput:
+      type: object
+      required: [quizId, answers]
+      properties:
+        quizId:
+          type: integer
+        answers:
+          type: array
+          items:
+            type: integer
+
+    QuizAttemptResult:
+      type: object
+      required: [score, total, passed, feedback]
+      properties:
+        score:
+          type: integer
+        total:
+          type: integer
+        passed:
+          type: boolean
+        feedback:
+          type: string
+        correctAnswers:
+          type: array
+          items:
+            type: integer
+
+    Tip:
+      type: object
+      required: [id, text, category, icon]
+      properties:
+        id:
+          type: integer
+        text:
+          type: string
+        category:
+          type: string
+        icon:
+          type: string
+
+    PlatformStats:
+      type: object
+      required: [totalModules, totalLessons, totalTips, totalQuizzes]
+      properties:
+        totalModules:
+          type: integer
+        totalLessons:
+          type: integer
+        totalTips:
+          type: integer
+        totalQuizzes:
+          type: integer
