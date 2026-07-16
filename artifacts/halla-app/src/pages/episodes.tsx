@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useListEpisodes } from "@workspace/api-client-react";
 import { useEpisodeProgress } from "@/hooks/useEpisodeProgress";
-import hallaImage from "@assets/halla_transparent.png";
+import hallaImage from "@assets/halla_new.png";
 import { HallaMascot } from "@/components/HallaMascot";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { BookOpen, Bookmark, CheckCircle2, ChevronLeft, Play, Star, X, Clock, Zap } from "lucide-react";
@@ -238,7 +238,7 @@ function PlayerModal({
             </div>
             <div className="p-4 space-y-3">
               <div className="bg-secondary/10 border border-secondary/20 rounded-xl p-3 flex gap-3 items-start">
-                <img src={hallaImage} alt="هللة" className="w-8 h-8 object-contain shrink-0 halla-active" style={{ clipPath: 'inset(33% 0 0 0)' }} />
+                <img src={hallaImage} alt="هللة" className="w-8 h-8 object-contain shrink-0 halla-active" />
                 <p className="text-xs text-foreground leading-relaxed">{episode.description}</p>
               </div>
               <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -311,7 +311,7 @@ function PlayerModal({
             {/* Halla celebration */}
             <div className="relative">
               <div className="absolute inset-0 bg-secondary/20 rounded-full blur-2xl scale-150" />
-              <img src={hallaImage} alt="هللة" className="w-24 h-24 object-contain relative z-10 drop-shadow-lg halla-active" style={{ clipPath: 'inset(33% 0 0 0)' }} />
+              <img src={hallaImage} alt="هللة" className="w-24 h-24 object-contain relative z-10 drop-shadow-lg halla-active" />
             </div>
 
             {!completed ? (
