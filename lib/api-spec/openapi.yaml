@@ -20,6 +20,16 @@ tags:
     description: Financial tips
   - name: stats
     description: Platform statistics
+  - name: accounts
+    description: Financial accounts
+  - name: transactions
+    description: Financial transactions
+  - name: goals
+    description: Financial goals
+  - name: challenges
+    description: Savings challenges
+  - name: dashboard
+    description: Dashboard summary
 
 paths:
   /healthz:
@@ -211,6 +221,178 @@ paths:
               schema:
                 $ref: "#/components/schemas/PlatformStats"
 
+  /accounts:
+    get:
+      operationId: listAccounts
+      tags: [accounts]
+      summary: List all financial accounts
+      responses:
+        "200":
+          description: List of accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+
+  /transactions:
+    get:
+      operationId: listTransactions
+      tags: [transactions]
+      summary: List financial transactions
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+    post:
+      operationId: createTransaction
+      tags: [transactions]
+      summary: Add a new transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionInput"
+      responses:
+        "201":
+          description: Created transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+
+  /goals:
+    get:
+      operationId: listGoals
+      tags: [goals]
+      summary: List all financial goals
+      responses:
+        "200":
+          description: List of goals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Goal"
+    post:
+      operationId: createGoal
+      tags: [goals]
+      summary: Create a new financial goal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalInput"
+      responses:
+        "201":
+          description: Created goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+
+  /goals/{id}:
+    patch:
+      operationId: updateGoal
+      tags: [goals]
+      summary: Update goal progress
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalUpdateInput"
+      responses:
+        "200":
+          description: Updated goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+        "404":
+          description: Not found
+
+  /challenges:
+    get:
+      operationId: listChallenges
+      tags: [challenges]
+      summary: List all savings challenges
+      responses:
+        "200":
+          description: List of challenges
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Challenge"
+
+  /challenges/{id}/progress:
+    patch:
+      operationId: updateChallengeProgress
+      tags: [challenges]
+      summary: Update challenge progress
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChallengeProgressInput"
+      responses:
+        "200":
+          description: Updated challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Challenge"
+        "404":
+          description: Not found
+
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get dashboard summary data
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -365,4 +547,170 @@ components:
         totalTips:
           type: integer
         totalQuizzes:
+          type: integer
+
+    Account:
+      type: object
+      required: [id, name, type, balance, icon, color]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        balance:
+          type: integer
+        icon:
+          type: string
+        color:
+          type: string
+
+    Transaction:
+      type: object
+      required: [id, accountId, category, amount, description, type, date, icon]
+      properties:
+        id:
+          type: integer
+        accountId:
+          type: integer
+        category:
+          type: string
+        amount:
+          type: integer
+        description:
+          type: string
+        type:
+          type: string
+        date:
+          type: string
+        icon:
+          type: string
+
+    TransactionInput:
+      type: object
+      required: [accountId, category, amount, description, type, icon]
+      properties:
+        accountId:
+          type: integer
+        category:
+          type: string
+        amount:
+          type: integer
+        description:
+          type: string
+        type:
+          type: string
+        icon:
+          type: string
+
+    Goal:
+      type: object
+      required: [id, name, icon, targetAmount, currentAmount, color, category]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        icon:
+          type: string
+        targetAmount:
+          type: integer
+        currentAmount:
+          type: integer
+        deadline:
+          type: ["string", "null"]
+        color:
+          type: string
+        category:
+          type: string
+
+    GoalInput:
+      type: object
+      required: [name, icon, targetAmount, color, category]
+      properties:
+        name:
+          type: string
+        icon:
+          type: string
+        targetAmount:
+          type: integer
+        currentAmount:
+          type: integer
+        deadline:
+          type: ["string", "null"]
+        color:
+          type: string
+        category:
+          type: string
+
+    GoalUpdateInput:
+      type: object
+      properties:
+        currentAmount:
+          type: integer
+        name:
+          type: string
+        targetAmount:
+          type: integer
+
+    Challenge:
+      type: object
+      required: [id, name, description, targetAmount, currentAmount, daysTotal, daysCompleted, icon, rewardPoints, status, color, difficulty]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        targetAmount:
+          type: integer
+        currentAmount:
+          type: integer
+        daysTotal:
+          type: integer
+        daysCompleted:
+          type: integer
+        icon:
+          type: string
+        rewardPoints:
+          type: integer
+        status:
+          type: string
+        color:
+          type: string
+        difficulty:
+          type: string
+
+    ChallengeProgressInput:
+      type: object
+      required: [daysCompleted]
+      properties:
+        daysCompleted:
+          type: integer
+        currentAmount:
+          type: integer
+        status:
+          type: string
+
+    DashboardSummary:
+      type: object
+      required: [totalBalance, monthlyIncome, monthlyExpenses, monthlySavings, savingsRate, topCategory, activeGoalsCount, activeChallengesCount]
+      properties:
+        totalBalance:
+          type: integer
+        monthlyIncome:
+          type: integer
+        monthlyExpenses:
+          type: integer
+        monthlySavings:
+          type: integer
+        savingsRate:
+          type: number
+        topCategory:
+          type: string
+        activeGoalsCount:
+          type: integer
+        activeChallengesCount:
           type: integer

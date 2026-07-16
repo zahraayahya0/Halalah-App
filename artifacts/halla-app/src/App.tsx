@@ -2,8 +2,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
-import { Navbar } from '@/components/Navbar';
+import { Layout } from '@/components/Layout';
+
+// Pages
 import Home from '@/pages/home';
+import Wallet from '@/pages/wallet';
+import Goals from '@/pages/goals';
+import Challenges from '@/pages/challenges';
+import Reports from '@/pages/reports';
+import More from '@/pages/more';
 import Modules from '@/pages/modules';
 import ModuleDetail from '@/pages/module-detail';
 import Lesson from '@/pages/lesson';
@@ -14,17 +21,23 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <>
-      <Navbar />
+    <Layout>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/wallet" component={Wallet} />
+        <Route path="/goals" component={Goals} />
+        <Route path="/challenges" component={Challenges} />
+        <Route path="/reports" component={Reports} />
+        <Route path="/more" component={More} />
+        
         <Route path="/modules" component={Modules} />
         <Route path="/modules/:id" component={ModuleDetail} />
         <Route path="/lessons/:id" component={Lesson} />
         <Route path="/quiz/:lessonId" component={Quiz} />
+        
         <Route component={NotFound} />
       </Switch>
-    </>
+    </Layout>
   );
 }
 

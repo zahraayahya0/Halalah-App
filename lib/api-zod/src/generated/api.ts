@@ -185,3 +185,192 @@ export const GetPlatformStatsResponse = zod.object({
 })
 
 
+/**
+ * @summary List all financial accounts
+ */
+export const ListAccountsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "type": zod.string(),
+  "balance": zod.number(),
+  "icon": zod.string(),
+  "color": zod.string()
+})
+export const ListAccountsResponse = zod.array(ListAccountsResponseItem)
+
+
+/**
+ * @summary List financial transactions
+ */
+export const ListTransactionsQueryParams = zod.object({
+  "limit": zod.coerce.number().optional(),
+  "type": zod.coerce.string().optional()
+})
+
+export const ListTransactionsResponseItem = zod.object({
+  "id": zod.number(),
+  "accountId": zod.number(),
+  "category": zod.string(),
+  "amount": zod.number(),
+  "description": zod.string(),
+  "type": zod.string(),
+  "date": zod.string(),
+  "icon": zod.string()
+})
+export const ListTransactionsResponse = zod.array(ListTransactionsResponseItem)
+
+
+/**
+ * @summary Add a new transaction
+ */
+export const CreateTransactionBody = zod.object({
+  "accountId": zod.number(),
+  "category": zod.string(),
+  "amount": zod.number(),
+  "description": zod.string(),
+  "type": zod.string(),
+  "icon": zod.string()
+})
+
+export const CreateTransactionResponse = zod.object({
+  "id": zod.number(),
+  "accountId": zod.number(),
+  "category": zod.string(),
+  "amount": zod.number(),
+  "description": zod.string(),
+  "type": zod.string(),
+  "date": zod.string(),
+  "icon": zod.string()
+})
+
+
+/**
+ * @summary List all financial goals
+ */
+export const ListGoalsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "icon": zod.string(),
+  "targetAmount": zod.number(),
+  "currentAmount": zod.number(),
+  "deadline": zod.string().nullish(),
+  "color": zod.string(),
+  "category": zod.string()
+})
+export const ListGoalsResponse = zod.array(ListGoalsResponseItem)
+
+
+/**
+ * @summary Create a new financial goal
+ */
+export const CreateGoalBody = zod.object({
+  "name": zod.string(),
+  "icon": zod.string(),
+  "targetAmount": zod.number(),
+  "currentAmount": zod.number().optional(),
+  "deadline": zod.string().nullish(),
+  "color": zod.string(),
+  "category": zod.string()
+})
+
+export const CreateGoalResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "icon": zod.string(),
+  "targetAmount": zod.number(),
+  "currentAmount": zod.number(),
+  "deadline": zod.string().nullish(),
+  "color": zod.string(),
+  "category": zod.string()
+})
+
+
+/**
+ * @summary Update goal progress
+ */
+export const UpdateGoalParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateGoalBody = zod.object({
+  "currentAmount": zod.number().optional(),
+  "name": zod.string().optional(),
+  "targetAmount": zod.number().optional()
+})
+
+export const UpdateGoalResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "icon": zod.string(),
+  "targetAmount": zod.number(),
+  "currentAmount": zod.number(),
+  "deadline": zod.string().nullish(),
+  "color": zod.string(),
+  "category": zod.string()
+})
+
+
+/**
+ * @summary List all savings challenges
+ */
+export const ListChallengesResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "targetAmount": zod.number(),
+  "currentAmount": zod.number(),
+  "daysTotal": zod.number(),
+  "daysCompleted": zod.number(),
+  "icon": zod.string(),
+  "rewardPoints": zod.number(),
+  "status": zod.string(),
+  "color": zod.string(),
+  "difficulty": zod.string()
+})
+export const ListChallengesResponse = zod.array(ListChallengesResponseItem)
+
+
+/**
+ * @summary Update challenge progress
+ */
+export const UpdateChallengeProgressParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateChallengeProgressBody = zod.object({
+  "daysCompleted": zod.number(),
+  "currentAmount": zod.number().optional(),
+  "status": zod.string().optional()
+})
+
+export const UpdateChallengeProgressResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "targetAmount": zod.number(),
+  "currentAmount": zod.number(),
+  "daysTotal": zod.number(),
+  "daysCompleted": zod.number(),
+  "icon": zod.string(),
+  "rewardPoints": zod.number(),
+  "status": zod.string(),
+  "color": zod.string(),
+  "difficulty": zod.string()
+})
+
+
+/**
+ * @summary Get dashboard summary data
+ */
+export const GetDashboardResponse = zod.object({
+  "totalBalance": zod.number(),
+  "monthlyIncome": zod.number(),
+  "monthlyExpenses": zod.number(),
+  "monthlySavings": zod.number(),
+  "savingsRate": zod.number(),
+  "topCategory": zod.string(),
+  "activeGoalsCount": zod.number(),
+  "activeChallengesCount": zod.number()
+})
+
+

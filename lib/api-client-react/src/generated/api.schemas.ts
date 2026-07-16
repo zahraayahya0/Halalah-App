@@ -85,3 +85,98 @@ export interface PlatformStats {
   totalQuizzes: number;
 }
 
+export interface Account {
+  id: number;
+  name: string;
+  type: string;
+  balance: number;
+  icon: string;
+  color: string;
+}
+
+export interface Transaction {
+  id: number;
+  accountId: number;
+  category: string;
+  amount: number;
+  description: string;
+  type: string;
+  date: string;
+  icon: string;
+}
+
+export interface TransactionInput {
+  accountId: number;
+  category: string;
+  amount: number;
+  description: string;
+  type: string;
+  icon: string;
+}
+
+export interface Goal {
+  id: number;
+  name: string;
+  icon: string;
+  targetAmount: number;
+  currentAmount: number;
+  /** @nullable */
+  deadline?: string | null;
+  color: string;
+  category: string;
+}
+
+export interface GoalInput {
+  name: string;
+  icon: string;
+  targetAmount: number;
+  currentAmount?: number;
+  /** @nullable */
+  deadline?: string | null;
+  color: string;
+  category: string;
+}
+
+export interface GoalUpdateInput {
+  currentAmount?: number;
+  name?: string;
+  targetAmount?: number;
+}
+
+export interface Challenge {
+  id: number;
+  name: string;
+  description: string;
+  targetAmount: number;
+  currentAmount: number;
+  daysTotal: number;
+  daysCompleted: number;
+  icon: string;
+  rewardPoints: number;
+  status: string;
+  color: string;
+  difficulty: string;
+}
+
+export interface ChallengeProgressInput {
+  daysCompleted: number;
+  currentAmount?: number;
+  status?: string;
+}
+
+export interface DashboardSummary {
+  totalBalance: number;
+  monthlyIncome: number;
+  monthlyExpenses: number;
+  monthlySavings: number;
+  savingsRate: number;
+  topCategory: string;
+  activeGoalsCount: number;
+  activeChallengesCount: number;
+}
+
+export type ListTransactionsParams = {
+limit?: number;
+type?: string;
+};
+

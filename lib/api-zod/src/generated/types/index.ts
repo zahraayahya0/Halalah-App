@@ -6,8 +6,16 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './account';
+export * from './challenge';
+export * from './challengeProgressInput';
+export * from './dashboardSummary';
+export * from './goal';
+export * from './goalInput';
+export * from './goalUpdateInput';
 export * from './healthStatus';
 export * from './lesson';
+export * from './listTransactionsParams';
 export * from './module';
 export * from './moduleInput';
 export * from './platformStats';
@@ -16,3 +24,5 @@ export * from './quizAttemptInput';
 export * from './quizAttemptResult';
 export * from './quizQuestion';
 export * from './tip';
+export * from './transaction';
+export * from './transactionInput';

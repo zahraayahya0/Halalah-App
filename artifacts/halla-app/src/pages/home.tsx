@@ -1,120 +1,174 @@
 import { Link } from 'wouter';
-import { BookOpen, Lightbulb, Target, Trophy } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { StatCard } from '@/components/StatCard';
-import { TipCard } from '@/components/TipCard';
-import { ModuleCard } from '@/components/ModuleCard';
-import { LoadingSpinner } from '@/components/LoadingSpinner';
-import { ErrorState } from '@/components/ErrorState';
-import { useListModules, useGetDailyTip, useGetPlatformStats } from '@workspace/api-client-react';
+import { useGetDashboard, useGetDailyTip, useListChallenges } from '@workspace/api-client-react';
 import hallaImage from '@assets/IMG_7314_1784129196734.PNG';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy } from 'lucide-react';
+import { LoadingSpinner } from '@/components/LoadingSpinner';
 
 export default function Home() {
-  const { data: modules, isLoading: modulesLoading, error: modulesError, refetch: refetchModules } = useListModules();
-  const { data: tip, isLoading: tipLoading, error: tipError } = useGetDailyTip();
-  const { data: stats, isLoading: statsLoading } = useGetPlatformStats();
+  const { data: dashboard, isLoading: dashLoading } = useGetDashboard();
+  const { data: tip } = useGetDailyTip();
+  const { data: challenges } = useListChallenges();
+  
+  const activeChallenge = challenges?.find(c => c.status === 'active') || challenges?.[0];
 
-  if (modulesError) {
-    return <ErrorState message="فشل تحميل الوحدات التعليمية" onRetry={() => refetchModules()} />;
+  if (dashLoading) {
+    return (
+      <div className="flex h-full min-h-[80vh] items-center justify-center">
+        <LoadingSpinner />
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-bl from-primary/10 via-secondary/5 to-background py-16 px-4">
-        <div className="container mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 fade-in-up">
-              <h1 className="text-5xl md:text-6xl font-bold text-foreground leading-tight">
-                تعلّم المال<br />
-                <span className="text-primary">بطريقة ممتعة</span>
-              </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed max-w-xl">
-                انضم إلى هللة في رحلة تعليمية شيّقة لاكتشاف عالم المال والادخار والاستثمار. تعلم المهارات المالية الأساسية بأسلوب تفاعلي وجذاب!
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/modules">
-                  <Button size="lg" className="text-lg px-8 shadow-lg hover:shadow-xl transition-shadow" data-testid="button-start-learning">
-                    ابدأ التعلم الآن
-                    <BookOpen className="mr-2 h-5 w-5" />
-                  </Button>
-                </Link>
-              </div>
-            </div>
+      {/* Header section with Halla and Greeting */}
+      <div className="bg-primary px-6 pt-12 pb-6 rounded-b-[2rem] text-primary-foreground shadow-sm">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold mb-1">أهلاً بك</h1>
+            <p className="text-primary-foreground/80 text-sm">كيف حال أموالك اليوم؟</p>
+          </div>
+          <div className="relative">
+            <div className="absolute inset-0 bg-secondary/20 rounded-full blur-xl"></div>
+            <img 
+              src={hallaImage} 
+              alt="هللة" 
+              className="w-20 h-20 object-contain relative z-10 drop-shadow-lg bounce-gentle"
+            />
+          </div>
+        </div>
 
-            <div className="flex justify-center lg:justify-end">
-              <img
-                src={hallaImage}
-                alt="شخصية هللة"
-                className="w-full max-w-md h-auto bounce-gentle"
-                data-testid="img-halla-character"
-              />
+        {/* Total Balance Card */}
+        <div className="mt-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 shadow-inner">
+          <p className="text-primary-foreground/80 text-sm mb-2">الرصيد الكلي</p>
+          <div className="flex items-baseline gap-1">
+            <span className="text-4xl font-bold tracking-tight">
+              {dashboard?.totalBalance?.toLocaleString('ar-SA') || '0'}
+            </span>
+            <span className="text-lg opacity-80">ريال</span>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-white/20">
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1 text-emerald-200 text-xs mb-1">
+                <ArrowDownRight className="w-3 h-3" />
+                <span>الدخل الشهري</span>
+              </div>
+              <span className="font-semibold text-sm">
+                {dashboard?.monthlyIncome?.toLocaleString('ar-SA') || '0'} ريال
+              </span>
+            </div>
+            <div className="flex flex-col border-r border-white/20 pr-4">
+              <div className="flex items-center gap-1 text-red-200 text-xs mb-1">
+                <ArrowUpRight className="w-3 h-3" />
+                <span>المصروفات</span>
+              </div>
+              <span className="font-semibold text-sm">
+                {dashboard?.monthlyExpenses?.toLocaleString('ar-SA') || '0'} ريال
+              </span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Stats Section */}
-      {stats && !statsLoading && (
-        <section className="py-12 px-4 border-b border-border">
-          <div className="container mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <StatCard icon={BookOpen} label="وحدة تعليمية" value={stats.totalModules} delay={0} />
-              <StatCard icon={Target} label="درس تفاعلي" value={stats.totalLessons} delay={100} />
-              <StatCard icon={Trophy} label="اختبار" value={stats.totalQuizzes} delay={200} />
-              <StatCard icon={Lightbulb} label="نصيحة مالية" value={stats.totalTips} delay={300} />
+      <div className="p-6 space-y-6">
+        {/* Quick Actions */}
+        <div className="grid grid-cols-4 gap-4">
+          <Link href="/wallet" className="flex flex-col items-center gap-2">
+            <div className="w-12 h-12 bg-card border border-card-border rounded-xl flex items-center justify-center text-primary shadow-sm hover-elevate">
+              <Wallet className="w-5 h-5" />
             </div>
-          </div>
-        </section>
-      )}
+            <span className="text-[11px] font-medium text-muted-foreground">تحويل</span>
+          </Link>
+          <Link href="/goals" className="flex flex-col items-center gap-2">
+            <div className="w-12 h-12 bg-card border border-card-border rounded-xl flex items-center justify-center text-secondary shadow-sm hover-elevate">
+              <Target className="w-5 h-5" />
+            </div>
+            <span className="text-[11px] font-medium text-muted-foreground">أهداف</span>
+          </Link>
+          <Link href="/modules" className="flex flex-col items-center gap-2">
+            <div className="w-12 h-12 bg-card border border-card-border rounded-xl flex items-center justify-center text-chart-3 shadow-sm hover-elevate">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <span className="text-[11px] font-medium text-muted-foreground">تعلم</span>
+          </Link>
+          <Link href="/challenges" className="flex flex-col items-center gap-2">
+            <div className="w-12 h-12 bg-card border border-card-border rounded-xl flex items-center justify-center text-chart-4 shadow-sm hover-elevate">
+              <Trophy className="w-5 h-5" />
+            </div>
+            <span className="text-[11px] font-medium text-muted-foreground">تحديات</span>
+          </Link>
+        </div>
 
-      {/* Daily Tip Section */}
-      {tip && !tipLoading && !tipError && (
-        <section className="py-12 px-4 bg-muted/30">
-          <div className="container mx-auto max-w-4xl">
-            <TipCard tip={tip} />
-          </div>
-        </section>
-      )}
-
-      {/* Featured Modules Section */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-foreground mb-4">الوحدات التعليمية</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              اختر الوحدة التي تريد تعلمها وابدأ رحلتك في عالم الوعي المالي
-            </p>
-          </div>
-
-          {modulesLoading ? (
-            <LoadingSpinner />
-          ) : modules && modules.length > 0 ? (
-            <>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                {modules.slice(0, 3).map((module, index) => (
-                  <ModuleCard key={module.id} module={module} delay={index * 100} />
-                ))}
+        {/* Tip of the day */}
+        {tip && (
+          <Card className="bg-secondary/10 border-secondary/20 shadow-sm">
+            <CardContent className="p-4 flex gap-4 items-start">
+              <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
+                <img src={hallaImage} alt="هللة" className="w-6 h-6 object-contain" />
               </div>
-              
-              {modules.length > 3 && (
-                <div className="text-center">
-                  <Link href="/modules">
-                    <Button variant="outline" size="lg" className="gap-2" data-testid="button-view-all-modules">
-                      عرض جميع الوحدات ({modules.length})
-                      <BookOpen className="h-4 w-4" />
-                    </Button>
-                  </Link>
+              <div>
+                <h3 className="text-sm font-bold text-foreground mb-1">نصيحة هللة اليوم</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">{tip.content}</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Savings Rate */}
+        <div className="bg-card border border-card-border rounded-2xl p-5 shadow-sm">
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="font-bold text-sm">نسبة الادخار هذا الشهر</h3>
+            <span className="text-primary font-bold">{dashboard?.savingsRate || 0}%</span>
+          </div>
+          <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
+            <div 
+              className="bg-primary h-full rounded-full transition-all duration-1000 ease-out"
+              style={{ width: `${Math.min(dashboard?.savingsRate || 0, 100)}%` }}
+            />
+          </div>
+          <p className="text-xs text-muted-foreground mt-3 text-center">
+            {dashboard?.savingsRate && dashboard.savingsRate >= 20 
+              ? 'أنت على الطريق الصحيح! استمر بهذا المعدل' 
+              : 'حاول تقليل مصاريفك غير الضرورية للوصول لـ 20%'}
+          </p>
+        </div>
+
+        {/* Active Challenge */}
+        {activeChallenge && (
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-bold text-foreground text-sm">التحدي النشط</h3>
+              <Link href="/challenges" className="text-primary text-xs font-medium flex items-center">
+                التفاصيل <ChevronLeft className="w-3 h-3 ml-1" />
+              </Link>
+            </div>
+            <Card className="shadow-sm border-card-border">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-chart-4/10 text-chart-4 flex items-center justify-center">
+                    <Trophy className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm">{activeChallenge.name}</h4>
+                    <p className="text-xs text-muted-foreground">
+                      {activeChallenge.daysCompleted} من {activeChallenge.daysTotal} أيام
+                    </p>
+                  </div>
                 </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">لا توجد وحدات تعليمية متاحة حالياً</p>
-            </div>
-          )}
-        </div>
-      </section>
+                <div className="w-full bg-muted rounded-full h-2">
+                  <div 
+                    className="bg-chart-4 h-full rounded-full transition-all"
+                    style={{ width: `${(activeChallenge.daysCompleted / activeChallenge.daysTotal) * 100}%` }}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -5,6 +5,11 @@ import lessonsRouter from "./lessons";
 import quizzesRouter from "./quizzes";
 import tipsRouter from "./tips";
 import statsRouter from "./stats";
+import accountsRouter from "./accounts";
+import transactionsRouter from "./transactions";
+import goalsRouter from "./goals";
+import challengesRouter from "./challenges";
+import dashboardRouter from "./dashboard";
 
 const router: IRouter = Router();
 
@@ -14,5 +19,10 @@ router.use(lessonsRouter);
 router.use(quizzesRouter);
 router.use(tipsRouter);
 router.use(statsRouter);
+router.use(accountsRouter);
+router.use(transactionsRouter);
+router.use(goalsRouter);
+router.use(challengesRouter);
+router.use(dashboardRouter);
 
 export default router;
