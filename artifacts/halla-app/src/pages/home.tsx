@@ -70,7 +70,7 @@ export default function Home() {
 
           {/* Mascot */}
           <div className="relative flex-shrink-0">
-            <HallaMascot size="w-24 h-24" />
+            <HallaMascot size="w-32 h-32" />
           </div>
         </div>
 

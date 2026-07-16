@@ -409,7 +409,7 @@ export default function Episodes() {
             <h1 className="text-2xl font-bold mb-0.5">حلقات هللة 🎬</h1>
             <p className="text-primary-foreground/80 text-sm">تعلّم المال خطوة بخطوة</p>
           </div>
-          <HallaMascot size="w-24 h-24" />
+          <HallaMascot size="w-32 h-32" />
         </div>
 
         {/* Progress bar */}

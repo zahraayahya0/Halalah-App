@@ -59,7 +59,7 @@ export function HallaMascot({
           "drop-shadow-[0_8px_16px_rgba(0,0,0,0.2)]",
           "relative z-10",
           "scale-[1.15]",
-          isJumping ? "halla-jump" : "halla-active",
+          isJumping ? "halla-jump" : "",
         ].join(" ")}
         draggable={false}
         style={{ transformOrigin: "center center" }}
