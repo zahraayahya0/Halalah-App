@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useListEpisodes } from "@workspace/api-client-react";
 import { useEpisodeProgress } from "@/hooks/useEpisodeProgress";
 import hallaImage from "@assets/halla_transparent.png";
+import { HallaMascot } from "@/components/HallaMascot";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { BookOpen, Bookmark, CheckCircle2, ChevronLeft, Play, Star, X, Clock, Zap } from "lucide-react";
 
@@ -408,10 +409,7 @@ export default function Episodes() {
             <h1 className="text-2xl font-bold mb-0.5">حلقات هللة 🎬</h1>
             <p className="text-primary-foreground/80 text-sm">تعلّم المال خطوة بخطوة</p>
           </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-secondary/20 rounded-full blur-xl" />
-            <img src={hallaImage} alt="هللة" className="w-16 h-16 object-contain relative z-10 drop-shadow-lg halla-active" style={{ clipPath: 'inset(33% 0 0 0)' }} />
-          </div>
+          <HallaMascot size="w-24 h-24" />
         </div>
 
         {/* Progress bar */}

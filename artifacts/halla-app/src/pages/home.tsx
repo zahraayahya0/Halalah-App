@@ -44,7 +44,7 @@ export default function Home() {
     <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
       <div className="bg-primary px-6 pt-12 pb-6 rounded-b-[2rem] text-primary-foreground shadow-sm">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           {/* Greeting */}
           <div className="flex-1 min-w-0">
             <h1 className="text-2xl font-bold mb-1">أهلاً بك</h1>
@@ -68,9 +68,9 @@ export default function Home() {
             )}
           </div>
 
-          {/* Mascot – Duolingo-style prominent character */}
-          <div className="relative flex-shrink-0 -mt-6 -mb-4 -mr-3">
-            <HallaMascot size="w-40 h-40" />
+          {/* Mascot */}
+          <div className="relative flex-shrink-0">
+            <HallaMascot size="w-24 h-24" />
           </div>
         </div>
 

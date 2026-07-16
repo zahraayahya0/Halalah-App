@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { ErrorState } from '@/components/ErrorState';
 import { useGetLesson, getGetLessonQueryKey } from '@workspace/api-client-react';
-import hallaImage from '@assets/halla_transparent.png';
+import { HallaMascot } from '@/components/HallaMascot';
 
 export default function Lesson() {
   const params = useParams();
@@ -51,6 +51,9 @@ export default function Lesson() {
 
         {/* Lesson Header */}
         <div className="mb-8">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <HallaMascot size="w-24 h-24" />
+          </div>
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <Badge variant="secondary" className="gap-1">
               <Clock className="h-3 w-3" />
@@ -100,15 +103,6 @@ export default function Lesson() {
           </Card>
         )}
 
-        {/* Halla Character Section */}
-        <div className="flex items-center justify-center mb-8">
-          <img
-            src={hallaImage}
-            alt="شخصية هللة"
-            className="w-32 h-auto"
-            data-testid="img-halla-mascot"
-          />
-        </div>
 
         {/* Quiz CTA */}
         {lesson.hasQuiz && (
