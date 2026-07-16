@@ -10,6 +10,7 @@ import transactionsRouter from "./transactions";
 import goalsRouter from "./goals";
 import challengesRouter from "./challenges";
 import dashboardRouter from "./dashboard";
+import episodesRouter from "./episodes";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(transactionsRouter);
 router.use(goalsRouter);
 router.use(challengesRouter);
 router.use(dashboardRouter);
+router.use(episodesRouter);
 
 export default router;

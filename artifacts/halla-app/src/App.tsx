@@ -15,6 +15,7 @@ import Modules from '@/pages/modules';
 import ModuleDetail from '@/pages/module-detail';
 import Lesson from '@/pages/lesson';
 import Quiz from '@/pages/quiz';
+import Episodes from '@/pages/episodes';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ function Router() {
         <Route path="/reports" component={Reports} />
         <Route path="/more" component={More} />
         
+        <Route path="/episodes" component={Episodes} />
         <Route path="/modules" component={Modules} />
         <Route path="/modules/:id" component={ModuleDetail} />
         <Route path="/lessons/:id" component={Lesson} />

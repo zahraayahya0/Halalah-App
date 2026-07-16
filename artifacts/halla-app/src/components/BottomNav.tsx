@@ -1,12 +1,12 @@
 import { Link, useLocation } from "wouter";
-import { Home, Wallet, Target, BookOpen, Trophy, PieChart, Menu } from "lucide-react";
+import { Home, Wallet, Target, PlayCircle, Trophy, PieChart, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { path: "/", label: "الرئيسية", icon: Home },
   { path: "/wallet", label: "المحفظة", icon: Wallet },
   { path: "/goals", label: "الأهداف", icon: Target },
-  { path: "/modules", label: "تعلم", icon: BookOpen },
+  { path: "/episodes", label: "تعلّم", icon: PlayCircle },
   { path: "/challenges", label: "تحديات", icon: Trophy },
   { path: "/reports", label: "التقارير", icon: PieChart },
   { path: "/more", label: "المزيد", icon: Menu },
@@ -20,7 +20,7 @@ export function BottomNav() {
       <div className="max-w-md mx-auto flex items-center justify-between px-2 py-3">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = location === item.path || (item.path !== "/" && location.startsWith(item.path));
+          const isActive = location === item.path || (item.path !== "/" && (location.startsWith(item.path) || (item.path === "/episodes" && location.startsWith("/modules"))));
           
           return (
             <Link key={item.path} href={item.path} className="flex-1">

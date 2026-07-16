@@ -175,6 +175,66 @@ export interface DashboardSummary {
   activeChallengesCount: number;
 }
 
+export interface EpisodeDetail {
+  id: number;
+  title: string;
+  description: string;
+  /** Duration in minutes */
+  duration: number;
+  /** مبتدئ | متوسط | متقدم */
+  level: string;
+  points: number;
+  videoUrl: string;
+  /** @nullable */
+  thumbnailUrl?: string | null;
+  color: string;
+  icon: string;
+  order: number;
+  quizQuestion: string;
+  quizOptions: string[];
+  quizCorrectIndex: number;
+  quizExplanation: string;
+  quizSuccessMessage: string;
+}
+
+export interface EpisodeInput {
+  title: string;
+  description: string;
+  duration?: number;
+  level?: string;
+  points?: number;
+  videoUrl: string;
+  /** @nullable */
+  thumbnailUrl?: string | null;
+  color?: string;
+  icon?: string;
+  order?: number;
+  quizQuestion: string;
+  quizOptions: string[];
+  quizCorrectIndex: number;
+  quizExplanation: string;
+  quizSuccessMessage: string;
+}
+
+export interface EpisodeUpdateInput {
+  title?: string;
+  description?: string;
+  duration?: number;
+  level?: string;
+  points?: number;
+  videoUrl?: string;
+  /** @nullable */
+  thumbnailUrl?: string | null;
+  color?: string;
+  icon?: string;
+  order?: number;
+  quizQuestion?: string;
+  quizOptions?: string[];
+  quizCorrectIndex?: number;
+  quizExplanation?: string;
+  quizSuccessMessage?: string;
+}
+
 export type ListTransactionsParams = {
 limit?: number;
 type?: string;

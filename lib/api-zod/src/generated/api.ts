@@ -374,3 +374,140 @@ export const GetDashboardResponse = zod.object({
 })
 
 
+/**
+ * @summary List all video learning episodes with quiz data
+ */
+export const ListEpisodesResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "duration": zod.number().describe('Duration in minutes'),
+  "level": zod.string().describe('مبتدئ | متوسط | متقدم'),
+  "points": zod.number(),
+  "videoUrl": zod.string(),
+  "thumbnailUrl": zod.string().nullish(),
+  "color": zod.string(),
+  "icon": zod.string(),
+  "order": zod.number(),
+  "quizQuestion": zod.string(),
+  "quizOptions": zod.array(zod.string()),
+  "quizCorrectIndex": zod.number(),
+  "quizExplanation": zod.string(),
+  "quizSuccessMessage": zod.string()
+})
+export const ListEpisodesResponse = zod.array(ListEpisodesResponseItem)
+
+
+/**
+ * @summary Create a new episode (admin)
+ */
+export const CreateEpisodeBody = zod.object({
+  "title": zod.string(),
+  "description": zod.string(),
+  "duration": zod.number().optional(),
+  "level": zod.string().optional(),
+  "points": zod.number().optional(),
+  "videoUrl": zod.string(),
+  "thumbnailUrl": zod.string().nullish(),
+  "color": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "order": zod.number().optional(),
+  "quizQuestion": zod.string(),
+  "quizOptions": zod.array(zod.string()),
+  "quizCorrectIndex": zod.number(),
+  "quizExplanation": zod.string(),
+  "quizSuccessMessage": zod.string()
+})
+
+export const CreateEpisodeResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "duration": zod.number().describe('Duration in minutes'),
+  "level": zod.string().describe('مبتدئ | متوسط | متقدم'),
+  "points": zod.number(),
+  "videoUrl": zod.string(),
+  "thumbnailUrl": zod.string().nullish(),
+  "color": zod.string(),
+  "icon": zod.string(),
+  "order": zod.number(),
+  "quizQuestion": zod.string(),
+  "quizOptions": zod.array(zod.string()),
+  "quizCorrectIndex": zod.number(),
+  "quizExplanation": zod.string(),
+  "quizSuccessMessage": zod.string()
+})
+
+
+/**
+ * @summary Get episode by ID with quiz
+ */
+export const GetEpisodeParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetEpisodeResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "duration": zod.number().describe('Duration in minutes'),
+  "level": zod.string().describe('مبتدئ | متوسط | متقدم'),
+  "points": zod.number(),
+  "videoUrl": zod.string(),
+  "thumbnailUrl": zod.string().nullish(),
+  "color": zod.string(),
+  "icon": zod.string(),
+  "order": zod.number(),
+  "quizQuestion": zod.string(),
+  "quizOptions": zod.array(zod.string()),
+  "quizCorrectIndex": zod.number(),
+  "quizExplanation": zod.string(),
+  "quizSuccessMessage": zod.string()
+})
+
+
+/**
+ * @summary Update an episode (admin — swap video URL, edit quiz, etc.)
+ */
+export const UpdateEpisodeParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateEpisodeBody = zod.object({
+  "title": zod.string().optional(),
+  "description": zod.string().optional(),
+  "duration": zod.number().optional(),
+  "level": zod.string().optional(),
+  "points": zod.number().optional(),
+  "videoUrl": zod.string().optional(),
+  "thumbnailUrl": zod.string().nullish(),
+  "color": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "order": zod.number().optional(),
+  "quizQuestion": zod.string().optional(),
+  "quizOptions": zod.array(zod.string()).optional(),
+  "quizCorrectIndex": zod.number().optional(),
+  "quizExplanation": zod.string().optional(),
+  "quizSuccessMessage": zod.string().optional()
+})
+
+export const UpdateEpisodeResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "duration": zod.number().describe('Duration in minutes'),
+  "level": zod.string().describe('مبتدئ | متوسط | متقدم'),
+  "points": zod.number(),
+  "videoUrl": zod.string(),
+  "thumbnailUrl": zod.string().nullish(),
+  "color": zod.string(),
+  "icon": zod.string(),
+  "order": zod.number(),
+  "quizQuestion": zod.string(),
+  "quizOptions": zod.array(zod.string()),
+  "quizCorrectIndex": zod.number(),
+  "quizExplanation": zod.string(),
+  "quizSuccessMessage": zod.string()
+})
+
+

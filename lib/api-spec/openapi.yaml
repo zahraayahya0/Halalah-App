@@ -30,6 +30,8 @@ tags:
     description: Savings challenges
   - name: dashboard
     description: Dashboard summary
+  - name: episodes
+    description: Video learning episodes (حلقات هللة)
 
 paths:
   /healthz:
@@ -393,6 +395,84 @@ paths:
               schema:
                 $ref: "#/components/schemas/DashboardSummary"
 
+  /episodes:
+    get:
+      operationId: listEpisodes
+      tags: [episodes]
+      summary: List all video learning episodes with quiz data
+      responses:
+        "200":
+          description: List of episodes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EpisodeDetail"
+    post:
+      operationId: createEpisode
+      tags: [episodes]
+      summary: Create a new episode (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EpisodeInput"
+      responses:
+        "201":
+          description: Created episode
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EpisodeDetail"
+
+  /episodes/{id}:
+    get:
+      operationId: getEpisode
+      tags: [episodes]
+      summary: Get episode by ID with quiz
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Episode with quiz
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EpisodeDetail"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateEpisode
+      tags: [episodes]
+      summary: Update an episode (admin — swap video URL, edit quiz, etc.)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EpisodeUpdateInput"
+      responses:
+        "200":
+          description: Updated episode
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EpisodeDetail"
+        "404":
+          description: Not found
+
 components:
   schemas:
     HealthStatus:
@@ -714,3 +794,117 @@ components:
           type: integer
         activeChallengesCount:
           type: integer
+
+    EpisodeDetail:
+      type: object
+      required: [id, title, description, duration, level, points, videoUrl, color, icon, order, quizQuestion, quizOptions, quizCorrectIndex, quizExplanation, quizSuccessMessage]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        duration:
+          type: integer
+          description: Duration in minutes
+        level:
+          type: string
+          description: "مبتدئ | متوسط | متقدم"
+        points:
+          type: integer
+        videoUrl:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        color:
+          type: string
+        icon:
+          type: string
+        order:
+          type: integer
+        quizQuestion:
+          type: string
+        quizOptions:
+          type: array
+          items:
+            type: string
+        quizCorrectIndex:
+          type: integer
+        quizExplanation:
+          type: string
+        quizSuccessMessage:
+          type: string
+
+    EpisodeInput:
+      type: object
+      required: [title, description, videoUrl, quizQuestion, quizOptions, quizCorrectIndex, quizExplanation, quizSuccessMessage]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        duration:
+          type: integer
+        level:
+          type: string
+        points:
+          type: integer
+        videoUrl:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        color:
+          type: string
+        icon:
+          type: string
+        order:
+          type: integer
+        quizQuestion:
+          type: string
+        quizOptions:
+          type: array
+          items:
+            type: string
+        quizCorrectIndex:
+          type: integer
+        quizExplanation:
+          type: string
+        quizSuccessMessage:
+          type: string
+
+    EpisodeUpdateInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        duration:
+          type: integer
+        level:
+          type: string
+        points:
+          type: integer
+        videoUrl:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        color:
+          type: string
+        icon:
+          type: string
+        order:
+          type: integer
+        quizQuestion:
+          type: string
+        quizOptions:
+          type: array
+          items:
+            type: string
+        quizCorrectIndex:
+          type: integer
+        quizExplanation:
+          type: string
+        quizSuccessMessage:
+          type: string

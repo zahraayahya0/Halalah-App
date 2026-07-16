@@ -24,6 +24,9 @@ import type {
   Challenge,
   ChallengeProgressInput,
   DashboardSummary,
+  EpisodeDetail,
+  EpisodeInput,
+  EpisodeUpdateInput,
   Goal,
   GoalInput,
   GoalUpdateInput,
@@ -1580,4 +1583,301 @@ export function useGetDashboard<TData = Awaited<ReturnType<typeof getDashboard>>
 
 
 
+
+export const getListEpisodesUrl = () => {
+
+
+
+
+  return `/api/episodes`
+}
+
+/**
+ * @summary List all video learning episodes with quiz data
+ */
+export const listEpisodes = async ( options?: RequestInit): Promise<EpisodeDetail[]> => {
+
+  return customFetch<EpisodeDetail[]>(getListEpisodesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListEpisodesQueryKey = () => {
+    return [
+    `/api/episodes`
+    ] as const;
+    }
+
+
+export const getListEpisodesQueryOptions = <TData = Awaited<ReturnType<typeof listEpisodes>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listEpisodes>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListEpisodesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listEpisodes>>> = ({ signal }) => listEpisodes({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listEpisodes>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListEpisodesQueryResult = NonNullable<Awaited<ReturnType<typeof listEpisodes>>>
+export type ListEpisodesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all video learning episodes with quiz data
+ */
+
+export function useListEpisodes<TData = Awaited<ReturnType<typeof listEpisodes>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listEpisodes>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListEpisodesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateEpisodeUrl = () => {
+
+
+
+
+  return `/api/episodes`
+}
+
+/**
+ * @summary Create a new episode (admin)
+ */
+export const createEpisode = async (episodeInput: EpisodeInput, options?: RequestInit): Promise<EpisodeDetail> => {
+
+  return customFetch<EpisodeDetail>(getCreateEpisodeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(episodeInput)
+  }
+);}
+
+
+
+
+
+export const getCreateEpisodeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createEpisode>>, TError,{data: BodyType<EpisodeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createEpisode>>, TError,{data: BodyType<EpisodeInput>}, TContext> => {
+
+const mutationKey = ['createEpisode'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createEpisode>>, {data: BodyType<EpisodeInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createEpisode(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateEpisodeMutationResult = NonNullable<Awaited<ReturnType<typeof createEpisode>>>
+    export type CreateEpisodeMutationBody = BodyType<EpisodeInput>
+    export type CreateEpisodeMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create a new episode (admin)
+ */
+export const useCreateEpisode = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createEpisode>>, TError,{data: BodyType<EpisodeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createEpisode>>,
+        TError,
+        {data: BodyType<EpisodeInput>},
+        TContext
+      > => {
+      return useMutation(getCreateEpisodeMutationOptions(options));
+    }
+
+export const getGetEpisodeUrl = (id: number,) => {
+
+
+
+
+  return `/api/episodes/${id}`
+}
+
+/**
+ * @summary Get episode by ID with quiz
+ */
+export const getEpisode = async (id: number, options?: RequestInit): Promise<EpisodeDetail> => {
+
+  return customFetch<EpisodeDetail>(getGetEpisodeUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEpisodeQueryKey = (id: number,) => {
+    return [
+    `/api/episodes/${id}`
+    ] as const;
+    }
+
+
+export const getGetEpisodeQueryOptions = <TData = Awaited<ReturnType<typeof getEpisode>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getEpisode>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEpisodeQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEpisode>>> = ({ signal }) => getEpisode(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEpisode>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetEpisodeQueryResult = NonNullable<Awaited<ReturnType<typeof getEpisode>>>
+export type GetEpisodeQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get episode by ID with quiz
+ */
+
+export function useGetEpisode<TData = Awaited<ReturnType<typeof getEpisode>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getEpisode>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetEpisodeQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateEpisodeUrl = (id: number,) => {
+
+
+
+
+  return `/api/episodes/${id}`
+}
+
+/**
+ * @summary Update an episode (admin — swap video URL, edit quiz, etc.)
+ */
+export const updateEpisode = async (id: number,
+    episodeUpdateInput: EpisodeUpdateInput, options?: RequestInit): Promise<EpisodeDetail> => {
+
+  return customFetch<EpisodeDetail>(getUpdateEpisodeUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(episodeUpdateInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateEpisodeMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateEpisode>>, TError,{id: number;data: BodyType<EpisodeUpdateInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateEpisode>>, TError,{id: number;data: BodyType<EpisodeUpdateInput>}, TContext> => {
+
+const mutationKey = ['updateEpisode'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateEpisode>>, {id: number;data: BodyType<EpisodeUpdateInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateEpisode(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateEpisodeMutationResult = NonNullable<Awaited<ReturnType<typeof updateEpisode>>>
+    export type UpdateEpisodeMutationBody = BodyType<EpisodeUpdateInput>
+    export type UpdateEpisodeMutationError = ErrorType<void>
+
+    /**
+ * @summary Update an episode (admin — swap video URL, edit quiz, etc.)
+ */
+export const useUpdateEpisode = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateEpisode>>, TError,{id: number;data: BodyType<EpisodeUpdateInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateEpisode>>,
+        TError,
+        {id: number;data: BodyType<EpisodeUpdateInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateEpisodeMutationOptions(options));
+    }
 
