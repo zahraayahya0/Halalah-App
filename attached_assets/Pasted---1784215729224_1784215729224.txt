@@ -1,0 +1,320 @@
+بصراحة لو نجحتم في جعل شخصية هللة وهلال هما من يقدمان الدروس، فسيكون هذا من أقوى نقاط مشروعكم أمام لجنة التحكيم. الفكرة ستتحول من تطبيق مالي عادي إلى منصة تعليمية تفاعلية لها شخصية وهوية مميزة.
+
+هذا برومت احترافي جدًا يمكنك وضعه في Replit Agent ليقوم بإنشاء الحلقة الأولى:
+
+⸻
+
+Prompt
+
+You are an award-winning Pixar-style animation director, screenwriter, educational designer, motion designer, and AI engineer.
+
+Create the first animated educational episode for the financial awareness application “هللة”.
+
+Episode Title
+
+أين يذهب مصروفي؟
+
+Duration
+
+60–90 seconds.
+
+Animation Style
+	•	High-quality 3D cartoon.
+	•	Pixar / Disney quality.
+	•	Bright colors.
+	•	Smooth cinematic camera movement.
+	•	Soft lighting.
+	•	Professional facial expressions.
+	•	Emotional storytelling.
+	•	Arabic language.
+	•	Saudi culture.
+
+⸻
+
+Main Characters
+
+هللة
+
+A cheerful golden Saudi coin character wearing a green shemagh and white gloves.
+
+She is smart, friendly, energetic and loves teaching financial awareness.
+
+She always smiles and encourages children.
+
+⸻
+
+هلال
+
+A curious Saudi boy around 10 years old.
+
+He loves buying snacks, toys and games.
+
+He is kind but doesn’t know how to manage money.
+
+⸻
+
+Story
+
+Scene 1
+
+Morning.
+
+هلال receives 100 Riyals from his father.
+
+He becomes very excited.
+
+Father says:
+
+هذه مصروفك لهذا الأسبوع يا هلال.
+
+هلال:
+
+واااو!
+سأشتري كل ما أريده.
+
+⸻
+
+Scene 2
+
+Fast montage.
+
+Hلال buys
+
+• Coffee
+
+• Chips
+
+• Chocolate
+
+• Ice cream
+
+• Game
+
+• Toy
+
+Money disappears quickly.
+
+Coins fly away one after another.
+
+Wallet becomes empty.
+
+⸻
+
+Scene 3
+
+هللة suddenly appears with magical sparkles.
+
+She smiles.
+
+She waves.
+
+She says:
+
+مرحباً يا هلال…
+
+هل تعلم أين ذهب مصروفك؟
+
+Hلال looks confused.
+
+⸻
+
+Scene 4
+
+A giant pie chart appears.
+
+Categories:
+
+🍔 Food
+
+🎮 Games
+
+🍭 Snacks
+
+☕ Drinks
+
+Each purchase appears with animation.
+
+هللة explains:
+
+عندما نعرف أين نصرف أموالنا…
+
+نستطيع التحكم بها.
+
+⸻
+
+Scene 5
+
+هللة gives an example.
+
+She says:
+
+لو وفرت فقط 10 ريالات يومياً…
+
+ستوفر أكثر من 300 ريال في شهر واحد.
+
+Coins begin filling a savings jar.
+
+The jar becomes full.
+
+Hلال becomes surprised.
+
+⸻
+
+Scene 6
+
+هللة opens the Halalah App.
+
+Dashboard appears.
+
+Expenses automatically become categorized.
+
+Graphs animate beautifully.
+
+Daily spending becomes visible.
+
+Savings progress increases.
+
+⸻
+
+Scene 7
+
+هللة says:
+
+أول خطوة نحو الادخار…
+
+هي معرفة أين يذهب مصروفك.
+
+⸻
+
+Scene 8
+
+Hلال smiles.
+
+He presses
+
+“ابدأ التتبع”
+
+inside the app.
+
+Coins begin growing into a small money tree.
+
+⸻
+
+Final Scene
+
+هللة and هلال wave together.
+
+Text appears:
+
+كل ريال له قصة…
+
+ابدأ اليوم مع هللة.
+
+Logo animation.
+
+Soft music.
+
+Fade Out.
+
+⸻
+
+Voice
+
+Warm Saudi Arabic.
+
+Friendly.
+
+Educational.
+
+Natural.
+
+No robotic voice.
+
+⸻
+
+Sound Effects
+
+Coins
+
+Wallet
+
+Cash
+
+Magic sparkle
+
+Pop animations
+
+Soft whoosh
+
+Positive educational music
+
+Children laughter
+
+⸻
+
+Educational Objective
+
+The viewer learns:
+	•	Every expense has a category.
+	•	Small purchases accumulate.
+	•	Tracking expenses is the first step toward saving.
+	•	Saving starts with awareness.
+
+⸻
+
+Visual Quality
+
+Pixar quality.
+
+4K.
+
+Professional cinematic lighting.
+
+Smooth character animation.
+
+Modern financial UI.
+
+Beautiful transitions.
+
+⸻
+
+End Interaction
+
+After the video finishes:
+
+Display inside the app:
+
+سؤال الحلقة
+
+“ما أول خطوة تساعدك على الادخار؟”
+
+○ شراء المزيد
+
+○ معرفة أين يذهب مصروفي ✅
+
+○ الاقتراض
+
+If the user answers correctly:
+	•	Award 50 Halalah Coins.
+	•	Show confetti.
+	•	هللة says:
+
+ممتاز يا بطل!
+
+أنت الآن أقرب إلى أن تصبح خبيراً مالياً.
+
+Unlock Episode 2:
+
+الفرق بين الحاجة والرغبة
+
+⸻
+
+💡 اقتراح إضافي لمشروع “هللة”: اجعلي نهاية كل حلقة تنتهي بجملة ثابتة تصبح شعارًا للتطبيق، مثل:
+
+“هللة تقول: لا تدع المال يقودك… بل قده أنت بحكمة.”
+
+أو
+
+“كل ريال قرار… وكل قرار يصنع مستقبلك.”
+
+هذه اللمسة تبني هوية قوية للتطبيق وتساعد لجنة التحكيم على تذكر المشروع بسهولة.

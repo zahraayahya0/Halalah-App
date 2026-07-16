@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'wouter';
 import { useGetDashboard, useGetDailyTip, useListChallenges } from '@workspace/api-client-react';
 import { HallaMascot } from '@/components/HallaMascot';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy, MessageCircle, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
+import promoVideo from '@assets/gemini_generated_video_11AE3678_1784217803527.MP4';
 
 export default function Home() {
   const { data: dashboard, isLoading: dashLoading } = useGetDashboard();
@@ -12,6 +13,22 @@ export default function Home() {
   const { data: challenges } = useListChallenges();
 
   const [showTipBubble, setShowTipBubble] = useState(true);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoPlaying) { videoRef.current.pause(); setVideoPlaying(false); }
+    else { videoRef.current.play(); setVideoPlaying(true); }
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoMuted;
+    setVideoMuted(v => !v);
+  };
 
   const activeChallenge = challenges?.find(c => c.status === 'active') || challenges?.[0];
 
@@ -117,6 +134,56 @@ export default function Home() {
             </div>
             <span className="text-[11px] font-medium text-muted-foreground">تحديات</span>
           </Link>
+        </div>
+
+        {/* ── Promo Video Card ── */}
+        <div
+          className="relative rounded-2xl overflow-hidden shadow-md cursor-pointer select-none"
+          style={{ aspectRatio: '16/9' }}
+          onClick={togglePlay}
+        >
+          <video
+            ref={videoRef}
+            src={promoVideo}
+            className="w-full h-full object-cover"
+            muted
+            playsInline
+            loop
+            onEnded={() => setVideoPlaying(false)}
+          />
+
+          {/* Gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
+
+          {/* Top label */}
+          <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">
+            <span>✨</span> تعرّف على هللة
+          </div>
+
+          {/* Mute toggle */}
+          <button
+            onClick={toggleMute}
+            className="absolute top-3 left-3 w-8 h-8 bg-black/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white"
+          >
+            {videoMuted
+              ? <VolumeX className="w-3.5 h-3.5" />
+              : <Volume2 className="w-3.5 h-3.5" />}
+          </button>
+
+          {/* Centre play/pause */}
+          {!videoPlaying && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-14 h-14 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 shadow-lg">
+                <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
+              </div>
+            </div>
+          )}
+
+          {/* Bottom caption */}
+          <div className="absolute bottom-3 right-3 left-3" dir="rtl">
+            <p className="text-white font-bold text-sm drop-shadow">هللة — رفيقك المالي الذكي</p>
+            <p className="text-white/80 text-[11px] mt-0.5">اضغط لتشغيل الفيديو التعريفي</p>
+          </div>
         </div>
 
         {/* Tip of the day – shown as a card if bubble is hidden */}
