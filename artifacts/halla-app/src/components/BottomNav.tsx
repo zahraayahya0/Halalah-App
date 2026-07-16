@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Wallet, Target, PlayCircle, Trophy, PieChart, Menu } from "lucide-react";
+import { Home, Wallet, Target, PlayCircle, Trophy, PieChart, TrendingUp, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -7,7 +7,7 @@ const navItems = [
   { path: "/wallet", label: "المحفظة", icon: Wallet },
   { path: "/goals", label: "الأهداف", icon: Target },
   { path: "/episodes", label: "تعلّم", icon: PlayCircle },
-  { path: "/challenges", label: "تحديات", icon: Trophy },
+  { path: "/investments", label: "استثمار", icon: TrendingUp },
   { path: "/reports", label: "التقارير", icon: PieChart },
   { path: "/more", label: "المزيد", icon: Menu },
 ];
