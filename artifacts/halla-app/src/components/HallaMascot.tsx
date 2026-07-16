@@ -46,7 +46,7 @@ export function HallaMascot({
       */}
       <div
         className="relative z-10"
-        style={{ transform: "scale(1.45)", transformOrigin: "top center" }}
+        style={{ transform: "scale(1.9)", transformOrigin: "top center" }}
       >
         <img
           src={hallaImage}

@@ -51,9 +51,9 @@ export default function Home() {
             )}
           </div>
 
-          {/* Mascot – Duolingo-style, larger and slightly overflowing */}
-          <div className="relative flex-shrink-0 -mt-4 -mr-2">
-            <HallaMascot size="w-36 h-36" />
+          {/* Mascot – Duolingo-style prominent character */}
+          <div className="relative flex-shrink-0 -mt-6 -mb-4 -mr-3">
+            <HallaMascot size="w-40 h-40" />
           </div>
         </div>
 
