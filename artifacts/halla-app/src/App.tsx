@@ -18,6 +18,7 @@ import Quiz from '@/pages/quiz';
 import Episodes from '@/pages/episodes';
 import EpisodePlay from '@/pages/episode-play';
 import Investments from '@/pages/investments';
+import InvestDetail from '@/pages/invest-detail';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -45,6 +46,7 @@ function Router() {
             <Route path="/lessons/:id" component={Lesson} />
             <Route path="/quiz/:lessonId" component={Quiz} />
             <Route path="/investments" component={Investments} />
+            <Route path="/invest/:id" component={InvestDetail} />
 
             <Route component={NotFound} />
           </Switch>
