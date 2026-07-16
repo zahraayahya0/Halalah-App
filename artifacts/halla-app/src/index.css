@@ -319,12 +319,8 @@
   }
 
   @keyframes bounce-gentle {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
   }
 
   .fade-in-up {
@@ -332,13 +328,70 @@
   }
 
   @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Halla mascot animations ────────────────────────── */
+
+  /* Float: gentle up-down levitation (loop) */
+  .halla-float {
+    animation: halla-float 3s ease-in-out infinite;
+  }
+  @keyframes halla-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-6px) rotate(1.5deg); }
+  }
+
+  /* Wave: entrance tilt, then settle to float */
+  .halla-wave {
+    animation:
+      halla-wave-in 1.2s cubic-bezier(.36,.07,.19,.97),
+      halla-float   3s ease-in-out 1.2s infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes halla-wave-in {
+    0%   { transform: translateY(16px) rotate(-6deg); opacity: 0; }
+    30%  { transform: translateY(-3px) rotate(10deg); opacity: 1; }
+    55%  { transform: translateY(2px)  rotate(-4deg); }
+    75%  { transform: translateY(-2px) rotate(6deg);  }
+    100% { transform: translateY(0)    rotate(0deg);  opacity: 1; }
+  }
+
+  /* Blink: entrance + float + subtle brightness pulse */
+  .halla-blink {
+    animation:
+      halla-wave-in 1.2s cubic-bezier(.36,.07,.19,.97),
+      halla-float   3s ease-in-out 1.2s infinite,
+      halla-blink   6s ease-in-out 2.5s infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes halla-blink {
+    0%, 92%, 100% { filter: brightness(1) drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
+    94%            { filter: brightness(0.9) drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
+    97%            { filter: brightness(1.08) drop-shadow(0 12px 22px rgba(0,0,0,0.28)); }
+  }
+
+  /* Jump: triggered via JS class swap */
+  .halla-jump {
+    animation: halla-jump 0.55s cubic-bezier(.36,.07,.19,.97);
+    transform-origin: bottom center;
+  }
+  @keyframes halla-jump {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-16px) rotate(4deg); }
+    55%  { transform: translateY(-20px) rotate(-3deg); }
+    80%  { transform: translateY(-4px)  rotate(2deg); }
+    100% { transform: translateY(0)    rotate(0deg); }
+  }
+
+  /* Speech bubble pop in */
+  .halla-bubble {
+    animation: halla-bubble-in 0.4s cubic-bezier(.18,.89,.32,1.28) both;
+    transform-origin: bottom right;
+  }
+  @keyframes halla-bubble-in {
+    0%   { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
   }
 }

@@ -1,16 +1,18 @@
+import { useState } from 'react';
 import { Link } from 'wouter';
 import { useGetDashboard, useGetDailyTip, useListChallenges } from '@workspace/api-client-react';
-import hallaImage from '@assets/IMG_7314_1784129196734.PNG';
+import { HallaMascot } from '@/components/HallaMascot';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy, MessageCircle } from 'lucide-react';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 
 export default function Home() {
   const { data: dashboard, isLoading: dashLoading } = useGetDashboard();
   const { data: tip } = useGetDailyTip();
   const { data: challenges } = useListChallenges();
-  
+
+  const [showTipBubble, setShowTipBubble] = useState(true);
+
   const activeChallenge = challenges?.find(c => c.status === 'active') || challenges?.[0];
 
   if (dashLoading) {
@@ -23,20 +25,35 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
-      {/* Header section with Halla and Greeting */}
+      {/* Header */}
       <div className="bg-primary px-6 pt-12 pb-6 rounded-b-[2rem] text-primary-foreground shadow-sm">
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex items-start justify-between gap-3">
+          {/* Greeting */}
+          <div className="flex-1 min-w-0">
             <h1 className="text-2xl font-bold mb-1">أهلاً بك</h1>
             <p className="text-primary-foreground/80 text-sm">كيف حال أموالك اليوم؟</p>
+
+            {/* Speech bubble tip */}
+            {tip && showTipBubble && (
+              <div className="halla-bubble mt-3 relative bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl rounded-tr-sm px-3 py-2 max-w-[200px]">
+                <p className="text-[11px] text-primary-foreground leading-relaxed">{tip.content}</p>
+              </div>
+            )}
+
+            {tip && (
+              <button
+                onClick={() => setShowTipBubble(v => !v)}
+                className="mt-2 flex items-center gap-1 text-primary-foreground/60 text-[10px] hover:text-primary-foreground/90 transition-colors"
+              >
+                <MessageCircle className="w-2.5 h-2.5" />
+                {showTipBubble ? 'أخفِ النصيحة' : 'نصيحة هللة'}
+              </button>
+            )}
           </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-secondary/20 rounded-full blur-xl"></div>
-            <img 
-              src={hallaImage} 
-              alt="هللة" 
-              className="w-20 h-20 object-contain relative z-10 drop-shadow-lg bounce-gentle"
-            />
+
+          {/* Mascot – Duolingo-style, larger and slightly overflowing */}
+          <div className="relative flex-shrink-0 -mt-4 -mr-2">
+            <HallaMascot size="w-36 h-36" />
           </div>
         </div>
 
@@ -49,7 +66,7 @@ export default function Home() {
             </span>
             <span className="text-lg opacity-80">ريال</span>
           </div>
-          
+
           <div className="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-white/20">
             <div className="flex flex-col">
               <div className="flex items-center gap-1 text-emerald-200 text-xs mb-1">
@@ -88,7 +105,7 @@ export default function Home() {
             </div>
             <span className="text-[11px] font-medium text-muted-foreground">أهداف</span>
           </Link>
-          <Link href="/modules" className="flex flex-col items-center gap-2">
+          <Link href="/episodes" className="flex flex-col items-center gap-2">
             <div className="w-12 h-12 bg-card border border-card-border rounded-xl flex items-center justify-center text-chart-3 shadow-sm hover-elevate">
               <BookOpen className="w-5 h-5" />
             </div>
@@ -102,12 +119,13 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Tip of the day */}
-        {tip && (
+        {/* Tip of the day – shown as a card if bubble is hidden */}
+        {tip && !showTipBubble && (
           <Card className="bg-secondary/10 border-secondary/20 shadow-sm">
             <CardContent className="p-4 flex gap-4 items-start">
-              <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                <img src={hallaImage} alt="هللة" className="w-6 h-6 object-contain" />
+              <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="/halla_avatar.png" alt="هللة" className="w-6 h-6 object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display='none'; }} />
+                <span className="text-base">💡</span>
               </div>
               <div>
                 <h3 className="text-sm font-bold text-foreground mb-1">نصيحة هللة اليوم</h3>
@@ -124,14 +142,14 @@ export default function Home() {
             <span className="text-primary font-bold">{dashboard?.savingsRate || 0}%</span>
           </div>
           <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
-            <div 
+            <div
               className="bg-primary h-full rounded-full transition-all duration-1000 ease-out"
               style={{ width: `${Math.min(dashboard?.savingsRate || 0, 100)}%` }}
             />
           </div>
           <p className="text-xs text-muted-foreground mt-3 text-center">
-            {dashboard?.savingsRate && dashboard.savingsRate >= 20 
-              ? 'أنت على الطريق الصحيح! استمر بهذا المعدل' 
+            {dashboard?.savingsRate && dashboard.savingsRate >= 20
+              ? 'أنت على الطريق الصحيح! استمر بهذا المعدل'
               : 'حاول تقليل مصاريفك غير الضرورية للوصول لـ 20%'}
           </p>
         </div>
@@ -159,7 +177,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div 
+                  <div
                     className="bg-chart-4 h-full rounded-full transition-all"
                     style={{ width: `${(activeChallenge.daysCompleted / activeChallenge.daysTotal) * 100}%` }}
                   />
