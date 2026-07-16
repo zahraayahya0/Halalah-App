@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useListEpisodes } from "@workspace/api-client-react";
 import { useEpisodeProgress } from "@/hooks/useEpisodeProgress";
 import hallaImage from "@assets/IMG_7314_1784129196734.PNG";
@@ -63,17 +63,19 @@ function EpisodeCard({
   episode,
   completed,
   saved,
+  animated = false,
   onWatch,
   onToggleSave,
 }: {
   episode: EpisodeDetail;
   completed: boolean;
   saved: boolean;
+  animated?: boolean;
   onWatch: () => void;
   onToggleSave: () => void;
 }) {
   return (
-    <div className="bg-card border border-card-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+    <div className={`bg-card border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow ${animated ? 'border-primary/40 ring-1 ring-primary/20' : 'border-card-border'}`}>
       {/* Thumbnail */}
       <div className="h-36 w-full relative cursor-pointer" onClick={onWatch}>
         {episode.thumbnailUrl ? (
@@ -81,11 +83,19 @@ function EpisodeCard({
         ) : (
           <ThumbnailBg color={episode.color} icon={episode.icon} completed={completed} />
         )}
-        {/* Duration badge */}
-        <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
-          <Clock className="w-2.5 h-2.5" />
-          {episode.duration} دق
-        </div>
+        {/* Animated badge */}
+        {animated && (
+          <div className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 font-bold">
+            🎬 متحركة
+          </div>
+        )}
+        {/* Duration badge — only when no animated badge */}
+        {!animated && (
+          <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+            <Clock className="w-2.5 h-2.5" />
+            {episode.duration} دق
+          </div>
+        )}
         {/* Save button */}
         <button
           onClick={(e) => { e.stopPropagation(); onToggleSave(); }}
@@ -359,8 +369,15 @@ export default function Episodes() {
   const { data: episodes, isLoading } = useListEpisodes();
   const { progress, markCompleted, toggleSaved, isCompleted, isSaved } = useEpisodeProgress();
 
+  const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState<"episodes" | "modules">("episodes");
   const [activeEpisode, setActiveEpisode] = useState<EpisodeDetail | null>(null);
+
+  const handleWatch = (ep: EpisodeDetail) => {
+    // Episode 1 has a full animated player
+    if (ep.id === 1) { navigate(`/episode/${ep.id}/play`); return; }
+    setActiveEpisode(ep);
+  };
 
   const allEpisodes = (episodes ?? []) as EpisodeDetail[];
   const completedEpisodes = allEpisodes.filter((e) => isCompleted(e.id));
@@ -459,7 +476,8 @@ export default function Episodes() {
                   episode={ep}
                   completed={isCompleted(ep.id)}
                   saved={isSaved(ep.id)}
-                  onWatch={() => setActiveEpisode(ep)}
+                  animated={ep.id === 1}
+                  onWatch={() => handleWatch(ep)}
                   onToggleSave={() => toggleSaved(ep.id)}
                 />
               ))}

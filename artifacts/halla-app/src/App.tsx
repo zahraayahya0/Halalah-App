@@ -16,30 +16,39 @@ import ModuleDetail from '@/pages/module-detail';
 import Lesson from '@/pages/lesson';
 import Quiz from '@/pages/quiz';
 import Episodes from '@/pages/episodes';
+import EpisodePlay from '@/pages/episode-play';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/wallet" component={Wallet} />
-        <Route path="/goals" component={Goals} />
-        <Route path="/challenges" component={Challenges} />
-        <Route path="/reports" component={Reports} />
-        <Route path="/more" component={More} />
-        
-        <Route path="/episodes" component={Episodes} />
-        <Route path="/modules" component={Modules} />
-        <Route path="/modules/:id" component={ModuleDetail} />
-        <Route path="/lessons/:id" component={Lesson} />
-        <Route path="/quiz/:lessonId" component={Quiz} />
-        
-        <Route component={NotFound} />
-      </Switch>
-    </Layout>
+    <Switch>
+      {/* Full-screen routes — no Layout/BottomNav */}
+      <Route path="/episode/:id/play" component={EpisodePlay} />
+
+      {/* Normal routes with Layout */}
+      <Route>
+        <Layout>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/wallet" component={Wallet} />
+            <Route path="/goals" component={Goals} />
+            <Route path="/challenges" component={Challenges} />
+            <Route path="/reports" component={Reports} />
+            <Route path="/more" component={More} />
+
+            <Route path="/episodes" component={Episodes} />
+            <Route path="/modules" component={Modules} />
+            <Route path="/modules/:id" component={ModuleDetail} />
+            <Route path="/lessons/:id" component={Lesson} />
+            <Route path="/quiz/:lessonId" component={Quiz} />
+
+            <Route component={NotFound} />
+          </Switch>
+        </Layout>
+      </Route>
+    </Switch>
   );
 }
 
