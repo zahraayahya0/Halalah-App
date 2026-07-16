@@ -343,13 +343,7 @@
     50%       { transform: translateY(-6px) rotate(1.5deg); }
   }
 
-  /* Wave: entrance tilt, then settle to float */
-  .halla-wave {
-    animation:
-      halla-wave-in 1.2s cubic-bezier(.36,.07,.19,.97),
-      halla-float   3s ease-in-out 1.2s infinite;
-    transform-origin: bottom center;
-  }
+  /* Entrance tilt */
   @keyframes halla-wave-in {
     0%   { transform: translateY(16px) rotate(-6deg); opacity: 0; }
     30%  { transform: translateY(-3px) rotate(10deg); opacity: 1; }
@@ -358,19 +352,42 @@
     100% { transform: translateY(0)    rotate(0deg);  opacity: 1; }
   }
 
-  /* Blink: entrance + float + subtle brightness pulse */
-  .halla-blink {
+  /* Hand + device wave: gentle rocking side-to-side simulating active tablet use */
+  @keyframes halla-hands {
+    0%   { transform: rotate(0deg)   translateY(0px);  }
+    18%  { transform: rotate(-4deg)  translateY(-4px); }
+    36%  { transform: rotate(2deg)   translateY(-7px); }
+    54%  { transform: rotate(-3deg)  translateY(-4px); }
+    72%  { transform: rotate(4deg)   translateY(-6px); }
+    90%  { transform: rotate(-1deg)  translateY(-2px); }
+    100% { transform: rotate(0deg)   translateY(0px);  }
+  }
+
+  /* Vertical float (gentle bob for non-hands contexts) */
+  @keyframes halla-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  /* Brightness pulse simulating blink */
+  @keyframes halla-blink-fx {
+    0%, 92%, 100% { filter: brightness(1)    drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
+    94%           { filter: brightness(0.88) drop-shadow(0 10px 20px rgba(0,0,0,0.20)); }
+    97%           { filter: brightness(1.1)  drop-shadow(0 12px 24px rgba(0,0,0,0.30)); }
+  }
+
+  /* Active idle – entrance + hands loop + blink */
+  .halla-active {
     animation:
-      halla-wave-in 1.2s cubic-bezier(.36,.07,.19,.97),
-      halla-float   3s ease-in-out 1.2s infinite,
-      halla-blink   6s ease-in-out 2.5s infinite;
+      halla-wave-in   1.2s cubic-bezier(.36,.07,.19,.97),
+      halla-hands     2.8s ease-in-out 1.2s infinite,
+      halla-blink-fx  6s   ease-in-out 2.5s infinite;
     transform-origin: bottom center;
   }
-  @keyframes halla-blink {
-    0%, 92%, 100% { filter: brightness(1) drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
-    94%            { filter: brightness(0.9) drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
-    97%            { filter: brightness(1.08) drop-shadow(0 12px 22px rgba(0,0,0,0.28)); }
-  }
+
+  /* Legacy aliases kept for compatibility */
+  .halla-wave  { animation: halla-wave-in 1.2s cubic-bezier(.36,.07,.19,.97), halla-float 3s ease-in-out 1.2s infinite; transform-origin: bottom center; }
+  .halla-blink { animation: halla-wave-in 1.2s cubic-bezier(.36,.07,.19,.97), halla-float 3s ease-in-out 1.2s infinite, halla-blink-fx 6s ease-in-out 2.5s infinite; transform-origin: bottom center; }
 
   /* Jump: triggered via JS class swap */
   .halla-jump {

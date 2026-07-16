@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { ErrorState } from '@/components/ErrorState';
 import { useGetLesson, getGetLessonQueryKey } from '@workspace/api-client-react';
-import hallaImage from '@assets/IMG_7314_1784129196734.PNG';
+import hallaImage from '@assets/halla_transparent.png';
 
 export default function Lesson() {
   const params = useParams();

@@ -163,7 +163,7 @@ function SceneIntro() {
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
         className="flex items-center gap-2 mt-4">
-        <img src={hallaImage} alt="هللة" className="w-16 h-16 object-contain drop-shadow-lg" />
+        <img src={hallaImage} alt="هللة" className="w-16 h-16 object-contain drop-shadow-lg halla-active" style={{ clipPath: 'inset(33% 0 0 0)' }} />
         <span className="text-4xl">🧒🏽</span>
       </motion.div>
     </div>
@@ -263,7 +263,8 @@ function SceneThree() {
           initial={{ scale: 0, rotate: -15 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ delay: 0.5, type: 'spring', bounce: 0.5 }}
-          className="w-40 h-40 object-contain drop-shadow-2xl relative z-10" />
+          className="w-40 h-40 object-contain drop-shadow-2xl relative z-10"
+          style={{ clipPath: 'inset(33% 0 0 0)' }} />
       </motion.div>
 
       {/* هلال confused */}
@@ -428,7 +429,8 @@ function SceneFinale() {
         transition={{ delay: 0.3, type: 'spring', bounce: 0.3 }}
         className="flex items-end gap-4">
         <img src={hallaImage} alt="هللة"
-          className="w-28 h-28 object-contain drop-shadow-2xl" />
+          className="w-28 h-28 object-contain drop-shadow-2xl halla-active"
+          style={{ clipPath: 'inset(33% 0 0 0)' }} />
         <span className="text-6xl mb-2">🧒🏽</span>
       </motion.div>
 
@@ -482,7 +484,7 @@ function SceneQuiz({ onAnswer }: { onAnswer: (correct: boolean) => void }) {
   return (
     <div className="flex flex-col gap-4 px-5 py-6" dir="rtl">
       <div className="flex items-center gap-3">
-        <img src={hallaImage} alt="هللة" className="w-14 h-14 object-contain" />
+        <img src={hallaImage} alt="هللة" className="w-14 h-14 object-contain halla-active" style={{ clipPath: 'inset(33% 0 0 0)' }} />
         <div>
           <p className="text-white/70 text-xs">سؤال الحلقة</p>
           <p className="text-white font-bold text-sm leading-snug">{QUIZ.question}</p>
@@ -537,7 +539,8 @@ function SceneResult({ correct, points, onDone }: { correct: boolean; points: nu
       <motion.img src={hallaImage} alt="هللة"
         initial={{ scale: 0.5, rotate: -10 }} animate={{ scale: 1, rotate: 0 }}
         transition={{ type: 'spring', bounce: 0.5 }}
-        className="w-32 h-32 object-contain drop-shadow-2xl relative z-10" />
+        className="w-32 h-32 object-contain drop-shadow-2xl relative z-10"
+        style={{ clipPath: 'inset(33% 0 0 0)' }} />
 
       {correct ? (
         <>
