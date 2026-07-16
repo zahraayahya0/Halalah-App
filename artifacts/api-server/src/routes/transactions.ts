@@ -20,10 +20,10 @@ router.get("/transactions", async (req, res) => {
 });
 
 router.post("/transactions", async (req, res) => {
-  const { accountId, category, amount, description, type, icon } = req.body;
+  const { accountId, category, amount, description, type, icon, date } = req.body;
   const [created] = await db
     .insert(transactionsTable)
-    .values({ accountId, category, amount, description, type, icon })
+    .values({ accountId, category, amount, description, type, icon, ...(date ? { date: new Date(date) } : {}) })
     .returning();
   res.status(201).json({ ...created, date: created.date.toISOString() });
 });

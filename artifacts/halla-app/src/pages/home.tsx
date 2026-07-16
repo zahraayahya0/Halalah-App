@@ -3,7 +3,7 @@ import { Link } from 'wouter';
 import { useGetDashboard, useGetDailyTip, useListChallenges } from '@workspace/api-client-react';
 import { HallaMascot } from '@/components/HallaMascot';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy, MessageCircle, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy, MessageCircle, Play, Pause, Volume2, VolumeX, TrendingUp, TrendingDown, Minus, X } from 'lucide-react';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
 import promoVideo from '@assets/gemini_generated_video_11AE3678_1784217803527.MP4';
 
@@ -136,6 +136,14 @@ export default function Home() {
           </Link>
         </div>
 
+        {/* ── Spending Alert ── */}
+        <SpendingAlert
+          status={(dashboard as any)?.expenseStatus}
+          changePercent={(dashboard as any)?.expenseChangePercent ?? 0}
+          currentExpenses={(dashboard as any)?.currentMonthExpenses ?? 0}
+          prevExpenses={(dashboard as any)?.prevMonthExpenses ?? 0}
+        />
+
         {/* ── Promo Video Card ── */}
         <div
           className="relative rounded-2xl overflow-hidden shadow-md cursor-pointer select-none"
@@ -254,6 +262,113 @@ export default function Home() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/* ── Spending Alert Component ───────────────────────────────────────────── */
+type AlertStatus = "increased" | "decreased" | "stable" | "no_data" | undefined;
+
+const INCREASED_MESSAGES = [
+  "مصاريفك ارتفعت هذا الشهر! راجع أين يذهب المال وحاول تقليص البنود غير الضرورية.",
+  "تنبيه: زادت مصاريفك عن الشهر الماضي. خصّص 10 دقائق لمراجعة محفظتك الآن.",
+  "لاحظنا ارتفاعاً في إنفاقك. ضع ميزانية للأسبوع القادم لتعود لمسارك!",
+];
+
+const DECREASED_MESSAGES = [
+  "رائع! مصاريفك انخفضت هذا الشهر. استمر وضع الفرق في مدخراتك!",
+  "أنت على الطريق الصحيح! تحكّمت في مصاريفك وهذا يعني مدخرات أكثر 🎉",
+  "ممتاز! إنفاق أقل يعني حرية مالية أكبر. واصل هذا النهج الرائع!",
+];
+
+const STABLE_MESSAGES = [
+  "مصاريفك مستقرة هذا الشهر. حاول تخفيضها بـ10% لتحقق هدفك بسرعة!",
+  "ثبات جيد في الإنفاق! لكن هل يمكنك توفير 100 ريال إضافي هذا الشهر؟",
+];
+
+function SpendingAlert({
+  status,
+  changePercent,
+  currentExpenses,
+  prevExpenses,
+}: {
+  status: AlertStatus;
+  changePercent: number;
+  currentExpenses: number;
+  prevExpenses: number;
+}) {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (!status || status === "no_data" || dismissed) return null;
+
+  const isUp    = status === "increased";
+  const isDown  = status === "decreased";
+  const isStable = status === "stable";
+
+  const messages = isUp ? INCREASED_MESSAGES : isDown ? DECREASED_MESSAGES : STABLE_MESSAGES;
+  const msg = messages[new Date().getDate() % messages.length];
+
+  const cfg = isUp
+    ? { bg: "bg-red-50 border-red-200",    icon: "🚨", iconBg: "bg-red-100",    title: "تنبيه المصروفات",    titleColor: "text-red-700",    badge: `+${Math.abs(changePercent)}%`, badgeCls: "bg-red-100 text-red-700", TrendIcon: TrendingUp,   trendColor: "text-red-500" }
+    : isDown
+    ? { bg: "bg-green-50 border-green-200", icon: "🎉", iconBg: "bg-green-100",  title: "إنفاق رائع!",        titleColor: "text-green-700",  badge: `-${Math.abs(changePercent)}%`, badgeCls: "bg-green-100 text-green-700", TrendIcon: TrendingDown, trendColor: "text-green-500" }
+    : { bg: "bg-blue-50 border-blue-200",   icon: "📊", iconBg: "bg-blue-100",   title: "مصاريفك مستقرة",    titleColor: "text-blue-700",   badge: `${changePercent}%`,  badgeCls: "bg-blue-100 text-blue-700", TrendIcon: Minus,        trendColor: "text-blue-500" };
+
+  return (
+    <div className={`rounded-2xl border p-4 ${cfg.bg} relative`}>
+      {/* Dismiss */}
+      <button
+        onClick={() => setDismissed(true)}
+        className="absolute top-3 left-3 w-6 h-6 rounded-full bg-white/60 flex items-center justify-center text-muted-foreground hover:bg-white transition-colors"
+      >
+        <X className="w-3.5 h-3.5" />
+      </button>
+
+      {/* Header */}
+      <div className="flex items-center gap-3 mb-3 pr-1">
+        <div className={`w-10 h-10 rounded-xl ${cfg.iconBg} flex items-center justify-center text-xl shrink-0`}>
+          {cfg.icon}
+        </div>
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <span className={`font-bold text-sm ${cfg.titleColor}`}>{cfg.title}</span>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${cfg.badgeCls}`}>
+              {cfg.badge}
+            </span>
+          </div>
+          <p className="text-[11px] text-muted-foreground mt-0.5">مقارنةً بالشهر الماضي</p>
+        </div>
+        <cfg.TrendIcon className={`w-5 h-5 shrink-0 ${cfg.trendColor}`} />
+      </div>
+
+      {/* Message */}
+      <p className="text-xs text-foreground leading-relaxed mb-3 pr-1">{msg}</p>
+
+      {/* Comparison bar */}
+      {prevExpenses > 0 && currentExpenses > 0 && (
+        <div className="space-y-1.5 bg-white/60 rounded-xl p-3">
+          <div className="flex justify-between text-[11px] text-muted-foreground">
+            <span>الشهر الحالي</span>
+            <span className={`font-bold ${cfg.titleColor}`}>{currentExpenses.toLocaleString('ar-SA')} ر</span>
+          </div>
+          <div className="w-full bg-white/80 rounded-full h-2 overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all duration-700 ${isUp ? 'bg-red-400' : isDown ? 'bg-green-400' : 'bg-blue-400'}`}
+              style={{ width: `${Math.min((currentExpenses / Math.max(prevExpenses, currentExpenses)) * 100, 100)}%` }}
+            />
+          </div>
+          <div className="flex justify-between text-[11px] text-muted-foreground">
+            <span>الشهر الماضي</span>
+            <span className="font-bold">{prevExpenses.toLocaleString('ar-SA')} ر</span>
+          </div>
+          <div className="w-full bg-white/80 rounded-full h-2 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-muted-foreground/30 transition-all duration-700"
+              style={{ width: `${Math.min((prevExpenses / Math.max(prevExpenses, currentExpenses)) * 100, 100)}%` }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
