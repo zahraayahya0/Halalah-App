@@ -3,6 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { Layout } from '@/components/Layout';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import Onboarding from '@/pages/onboarding';
 
 // Pages
 import Home from '@/pages/home';
@@ -24,6 +26,26 @@ import NotFound from '@/pages/not-found';
 const queryClient = new QueryClient();
 
 function Router() {
+  const { status, user, login } = useAuth();
+
+  // Show nothing while checking session
+  if (status === 'loading') {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+          <p className="text-white/70 text-sm">جارٍ التحميل...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show onboarding for first-time visitors
+  if (status === 'unauthenticated') {
+    return <Onboarding onSuccess={(u) => login(u)} />;
+  }
+
+  // Authenticated — show the app
   return (
     <Switch>
       {/* Full-screen routes — no Layout/BottomNav */}
@@ -61,7 +83,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
+          <AuthProvider>
+            <Router />
+          </AuthProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

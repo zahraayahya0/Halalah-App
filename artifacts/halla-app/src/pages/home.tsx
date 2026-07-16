@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Link } from 'wouter';
 import { useGetDashboard, useGetDailyTip, useListChallenges } from '@workspace/api-client-react';
+import { useAuth } from '@/context/AuthContext';
 import { HallaMascot } from '@/components/HallaMascot';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowUpRight, ArrowDownRight, Target, ChevronLeft, Wallet, BookOpen, Trophy, MessageCircle, Play, Pause, Volume2, VolumeX, TrendingUp, TrendingDown, Minus, X } from 'lucide-react';
@@ -8,6 +9,7 @@ import { LoadingSpinner } from '@/components/LoadingSpinner';
 import promoVideo from '@assets/gemini_generated_video_11AE3678_1784217803527.MP4';
 
 export default function Home() {
+  const { user } = useAuth();
   const { data: dashboard, isLoading: dashLoading } = useGetDashboard();
   const { data: tip } = useGetDailyTip();
   const { data: challenges } = useListChallenges();
@@ -47,7 +49,7 @@ export default function Home() {
         <div className="flex items-center justify-between gap-3">
           {/* Greeting */}
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl font-bold mb-1">أهلاً بك</h1>
+            <h1 className="text-2xl font-bold mb-1">أهلاً{user?.name ? `، ${user.name.split(' ')[0]}` : ' بك'} 👋</h1>
             <p className="text-primary-foreground/80 text-sm">كيف حال أموالك اليوم؟</p>
 
             {/* Speech bubble tip */}

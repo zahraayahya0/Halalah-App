@@ -1,0 +1,51 @@
+Fix the new-user onboarding and registration flow in the published Halalah financial literacy application.
+
+Current problem:
+
+The application works inside the Replit development preview, but first-time visitors on the published replit.app website cannot successfully enter their information, create a user profile, or continue past the first login/onboarding page.
+
+Please inspect and fix the entire production user flow.
+
+Requirements:
+	1.	Make sure the published application is publicly accessible and does not require visitors to be members of the Replit workspace.
+	2.	Create a working first-time user registration and onboarding flow.
+	3.	Allow a new visitor to enter:
+
+	•	Full name
+	•	Age group
+	•	Monthly allowance or income
+	•	Financial goal
+	•	Preferred learning level
+
+	4.	Validate all required fields and show clear Arabic error messages if information is missing.
+	5.	When the user presses “ابدأ رحلتي”, save the information permanently in the production PostgreSQL database.
+	6.	Create or verify the required users and user_profiles database tables.
+	7.	Use process.env.DATABASE_URL for the database connection. Do not use localhost, SQLite, browser-only temporary storage, or a hardcoded development database URL.
+	8.	Ensure the production database schema includes all required columns and migrations.
+	9.	After successful registration, redirect the user to the Halalah home dashboard.
+	10.	Keep the user signed in securely using sessions or a reliable authentication system.
+	11.	Test the following complete production flow:
+New visitor → Registration page → Enter information → Submit → Save to production database → Open dashboard → Refresh page → User remains signed in and data remains available.
+	12.	Check the production logs for:
+
+	•	Failed POST requests
+	•	401 or 403 errors
+	•	404 API routes
+	•	500 server errors
+	•	Database connection errors
+	•	Missing environment variables
+	•	CORS errors
+	•	Cookie and session problems
+
+	13.	Add loading indicators while registration is being processed.
+	14.	Prevent the submit button from appearing successful unless the user data has actually been saved.
+	15.	Display a friendly Arabic success message:
+“مرحبًا بك في هللة، تم إنشاء ملفك بنجاح.”
+
+Do not only redesign the page. Implement and test the backend API, authentication, database storage, session handling, and production deployment configuration.
+
+After fixing it, provide a short report explaining:
+	•	What caused the issue
+	•	Which files were changed
+	•	Which database tables were created
+	•	How the production registration flow was tested
